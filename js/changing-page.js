@@ -92,7 +92,7 @@ function changePageEvent(con, checkShopPage, filterParent) {
           getActiveButtonIndex();
           if (changingPage[index + 2] == undefined) {
             showlastOrFirstPage('.product-box__indicating > button:first-child', Number(changingPage[changingPage.length - 2].textContent) + 1, changingPage[(changingPage.length - changingPage.length) + 1], document.querySelector('.product-box__indicating > button:last-child'), document.querySelector('.product-box__indicating > button:last-child'));
-          } else if (changingPage[index - 2] == undefined) {
+          } else if (changingPage[index - 2] == undefined && Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2 !== 0) {
             showlastOrFirstPage('.product-box__indicating > button:last-child', Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2, changingPage[changingPage.length - 2], document.querySelector('.product-box__indicating > button:nth-child(2)'), document.querySelector('.product-box__indicating > button:first-child'));
           };
           but.disabled = true;
