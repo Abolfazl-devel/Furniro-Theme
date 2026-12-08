@@ -1080,6 +1080,30 @@
     import { changePageEvent } from "./js/changing-page.js"
     var blogsParent = document.getElementById('blogs');
     changePageEvent(blogsParent);
+
+    let deviceSize = window.innerWidth;
+
+    function fixingBlogsWidth() {
+      if (deviceSize <= 1100) {
+        loadingParent.parentElement.style.width = '100%';
+      } else {
+        loadingParent.parentElement.style.width = '75%';
+      };
+    };
+    fixingBlogsWidth();
+
+    window.addEventListener("resize", function () {
+      deviceSize = window.innerWidth;
+      fixingBlogsWidth();
+      if (blogsParent.style.display == 'block' || blogsParent.style.display == 'flex') {
+        if (deviceSize <= 1100) {
+          blogsParent.style.display = 'flex';
+        } else {
+          blogsParent.style.display = 'block';
+        };
+      };
+    });
+
   </script>
 </body>
 

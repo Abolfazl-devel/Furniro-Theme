@@ -28,11 +28,6 @@ function changePageEvent(con, checkShopPage, filterParent) {
       if (!checkShopPage) {
         const loadingParent = document.getElementById('loadingParent');
         loadingParent.style.display = 'flex';
-        if (diviceSize <= 1100) {
-          loadingParent.parentElement.style.width = '100%';
-        } else {
-          loadingParent.parentElement.style.width = '75%';
-        };
       };
       loadFiles.style.display = 'block';
 
