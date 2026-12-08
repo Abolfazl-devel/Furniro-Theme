@@ -68,7 +68,7 @@ function changePageEvent(con, checkShopPage, filterParent) {
       activeBut.disabled = true;
       if (condition == undefined) {
         showlastOrFirstPage(notNumberButtClass, butTXT, removingBut, insertBeforeDiv, but);
-        changePageEvent(con);
+        changePageEvent(con, checkShopPage);
       };
     };
     switch (but.textContent) {
