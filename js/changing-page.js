@@ -22,24 +22,30 @@ function changePageEvent(con, checkShopPage, filterParent) {
 
 
     function loading() {
+      const diviceSize = window.innerWidth;
       const loadFiles = document.getElementById('fileLoading');
       con.style.display = 'none';
       if (!checkShopPage) {
         const loadingParent = document.getElementById('loadingParent');
         loadingParent.style.display = 'flex';
+        if (diviceSize <= 1100) {
+          loadingParent.parentElement.style.width = '100%';
+        } else {
+          loadingParent.parentElement.style.width = '75%';
+        };
       };
       loadFiles.style.display = 'block';
-      const divceSize = window.innerWidth;
+
       setTimeout(() => {
         if (!checkShopPage) {
           const loadingParent = document.getElementById('loadingParent');
           loadingParent.style.display = 'none';
-          if (divceSize <= 1100) {
+          if (diviceSize <= 1100) {
             con.style.display = 'flex';
-            loadingParent.style.width = '100%';
+            loadingParent.parentElement.style.width = '100%';
           } else {
             con.style.display = 'block';
-            loadingParent.style.width = '75%';
+            loadingParent.parentElement.style.width = '75%';
           };
         } else {
           con.style.display = 'block';
