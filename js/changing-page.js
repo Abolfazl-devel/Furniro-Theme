@@ -42,10 +42,8 @@ function changePageEvent(con, checkShopPage, filterParent) {
           loadingParent.style.display = 'none';
           if (diviceSize <= 1100) {
             con.style.display = 'flex';
-            loadingParent.parentElement.style.width = '100%';
           } else {
             con.style.display = 'block';
-            loadingParent.parentElement.style.width = '75%';
           };
         } else {
           con.style.display = 'block';
