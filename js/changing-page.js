@@ -89,7 +89,7 @@ function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
         if (butTXT == 0 && activeBut.textContent == 1) {
           lastOrFirst.style.display = 'none';
           notNumberButt.style.display = 'flex';
-        } else if (butTXT > 0) {
+        } else if (butTXT > 0 && activeBut.textContent < numberOfPage -1) {
           creatingNewButton();
         };
       };
