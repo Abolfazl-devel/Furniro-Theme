@@ -1,6 +1,11 @@
 'use strict';
 
-function changePageEvent(con, checkShopPage, filterParent) {
+function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
+
+  if (numberOfPage == undefined) {
+    numberOfPage = 4;
+  };
+
   let changingPage = document.querySelectorAll('.product-box__indicating > button');
 
   function click(but) {
@@ -49,39 +54,72 @@ function changePageEvent(con, checkShopPage, filterParent) {
 
     const pageChangingParent = document.getElementById('product-box__indicating');
 
-    function showlastOrFirstPage(notNumberButtClass, butTXT, removingBut, insertBeforeDiv, lastOrFirst) {
-      const notNumberButt = document.querySelector(notNumberButtClass);
-      notNumberButt.style.display = 'flex';
-      lastOrFirst.style.display = 'none';
-      const createNewButton = document.createElement('button');
-      createNewButton.textContent = butTXT;
-      pageChangingParent.appendChild(createNewButton);
-      pageChangingParent.insertBefore(createNewButton, insertBeforeDiv);
-      removingBut.remove();
-      changingPage = document.querySelectorAll('.product-box__indicating > button');
-      clickEvent();
+
+    function showNextAndPreviousButton(activeBut) {
+      if (activeBut.textContent > 1 && activeBut.textContent < numberOfPage) {
+        const previousButton = document.querySelector('.product-box__indicating > button:first-child');
+        const nextButton = document.querySelector('.product-box__indicating > button:last-child');
+        previousButton.style.display = 'flex';
+        nextButton.style.display = 'flex';
+      };
     };
 
-    function visiableNotNumberButton(activeBut, condition, notNumberButtClass, butTXT, removingBut, insertBeforeDiv) {
+
+    function showlastOrFirstPage(notNumberButtClass, butTXT, removingBut, insertBeforeDiv, lastOrFirst, buttonType, activeBut) {
+      const notNumberButt = document.querySelector(notNumberButtClass);
+
+      function creatingNewButton() {
+        const createNewButton = document.createElement('button');
+        createNewButton.textContent = butTXT;
+        pageChangingParent.appendChild(createNewButton);
+        pageChangingParent.insertBefore(createNewButton, insertBeforeDiv);
+        removingBut.remove();
+        changingPage = document.querySelectorAll('.product-box__indicating > button');
+        clickEvent();
+      };
+
+      if (buttonType == "Next") {
+        if (butTXT > numberOfPage) {
+          lastOrFirst.style.display = 'none';
+          notNumberButt.style.display = 'flex';
+        } else {
+          creatingNewButton();
+        };
+      } else {
+        if (butTXT == 0 && activeBut.textContent == 1) {
+          lastOrFirst.style.display = 'none';
+          notNumberButt.style.display = 'flex';
+        } else if (butTXT > 0) {
+          creatingNewButton();
+        };
+      };
+
+    };
+
+    function visiableNotNumberButton(activeBut, condition, notNumberButtClass, butTXT, removingBut, insertBeforeDiv, buttonType) {
       activeBut.classList.add('product-box__indicating--active');
       activeBut.disabled = true;
+
       if (condition == undefined) {
-        showlastOrFirstPage(notNumberButtClass, butTXT, removingBut, insertBeforeDiv, but);
+        showlastOrFirstPage(notNumberButtClass, butTXT, removingBut, insertBeforeDiv, but, buttonType, activeBut);
         changePageEvent(con, checkShopPage);
       };
+
+      showNextAndPreviousButton(activeBut);
+
     };
     switch (but.textContent) {
       case ' Next ':
         getActiveButtonIndex();
         removeActive();
-        visiableNotNumberButton(changingPage[index + 1], changingPage[index + 3], '.product-box__indicating > button:first-child', Number(changingPage[changingPage.length - 2].textContent) + 1, changingPage[(changingPage.length - changingPage.length) + 1], but);
+        visiableNotNumberButton(changingPage[index + 1], changingPage[index + 3], '.product-box__indicating > button:first-child', Number(changingPage[changingPage.length - 2].textContent) + 1, changingPage[(changingPage.length - changingPage.length) + 1], but, 'Next');
         loading();
         break;
 
       case ' Previous ':
         getActiveButtonIndex();
         removeActive();
-        visiableNotNumberButton(changingPage[index - 1], changingPage[index - 4], '.product-box__indicating > button:last-child', Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2, changingPage[changingPage.length - 2], document.querySelector('.product-box__indicating > button:nth-child(2)'));
+        visiableNotNumberButton(changingPage[index - 1], changingPage[index - 4], '.product-box__indicating > button:last-child', Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2, changingPage[changingPage.length - 2], document.querySelector('.product-box__indicating > button:nth-child(2)'), 'Previous');
         loading();
         break;
 
@@ -90,11 +128,13 @@ function changePageEvent(con, checkShopPage, filterParent) {
         but.classList.add('product-box__indicating--active');
         getActiveButtonIndex();
         if (changingPage[index + 2] == undefined) {
-          showlastOrFirstPage('.product-box__indicating > button:first-child', Number(changingPage[changingPage.length - 2].textContent) + 1, changingPage[(changingPage.length - changingPage.length) + 1], document.querySelector('.product-box__indicating > button:last-child'), document.querySelector('.product-box__indicating > button:last-child'));
-        } else if (changingPage[index - 2] == undefined && Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2 !== 0) {
-          showlastOrFirstPage('.product-box__indicating > button:last-child', Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2, changingPage[changingPage.length - 2], document.querySelector('.product-box__indicating > button:nth-child(2)'), document.querySelector('.product-box__indicating > button:first-child'));
+          showlastOrFirstPage('.product-box__indicating > button:first-child', Number(changingPage[changingPage.length - 2].textContent) + 1, changingPage[(changingPage.length - changingPage.length) + 1], document.querySelector('.product-box__indicating > button:last-child'), document.querySelector('.product-box__indicating > button:last-child'), 'Next');
+        } else if (changingPage[index - 2] == undefined) {
+          showlastOrFirstPage('.product-box__indicating > button:last-child', Number(changingPage[(changingPage.length - changingPage.length) + 2].textContent) - 2, changingPage[changingPage.length - 2], document.querySelector('.product-box__indicating > button:nth-child(2)'), document.querySelector('.product-box__indicating > button:first-child'), 'Previous', changingPage[index]);
         };
         but.disabled = true;
+        getActiveButtonIndex();
+        showNextAndPreviousButton(changingPage[index]);
         loading();
         break;
     };
