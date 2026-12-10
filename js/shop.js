@@ -6,7 +6,7 @@ addingProductOnPage('.products__product > img', '.product__caption h5', '.produc
 // Import add to cart porduct On page
 
 // Import change tabs function
-import { changePageEvent } from "./changing-page.js"
+import { changePageEvent, pageChangingParent } from "./changing-page.js"
 // Import change tabs function
 
 // Open page with search code
