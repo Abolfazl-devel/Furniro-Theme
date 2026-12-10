@@ -1077,7 +1077,10 @@
   <script src="js/header.js" type="module"></script>
   <script src="js/script.js"></script>
   <script type="module">
-    import { changePageEvent } from "./js/changing-page.js"
+    import { changePageEvent, pageChangingParent } from "./js/changing-page.js"
+    if (localStorage.getItem('indicating') !== null) {
+      pageChangingParent.innerHTML = localStorage.getItem('indicating');
+    };
     var blogsParent = document.getElementById('blogs');
     changePageEvent(blogsParent);
 

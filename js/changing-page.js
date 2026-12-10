@@ -1,5 +1,7 @@
 'use strict';
 
+const pageChangingParent = document.getElementById('product-box__indicating');
+
 function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
 
   if (numberOfPage == undefined) {
@@ -52,7 +54,6 @@ function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
       }, 2000);
     };
 
-    const pageChangingParent = document.getElementById('product-box__indicating');
 
 
     function showNextAndPreviousButton(activeBut) {
@@ -89,7 +90,7 @@ function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
         if (butTXT == 0 && activeBut.textContent == 1) {
           lastOrFirst.style.display = 'none';
           notNumberButt.style.display = 'flex';
-        } else if (butTXT > 0 && activeBut.textContent < numberOfPage -1) {
+        } else if (butTXT > 0 && activeBut.textContent < numberOfPage - 1) {
           creatingNewButton();
         };
       };
@@ -141,6 +142,8 @@ function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
     if (checkShopPage) {
       localStorage.setItem('applyFilterOnProduct', con.innerHTML);
       localStorage.setItem('whatFilterUse', filterParent.innerHTML);
+    } else {
+      localStorage.setItem('indicating', pageChangingParent.innerHTML);
     };
     const productParentPositionToScroll = con.getBoundingClientRect();
     window.scrollTo(productParentPositionToScroll.top, 0);
@@ -156,4 +159,4 @@ function changePageEvent(con, checkShopPage, filterParent, numberOfPage) {
   clickEvent();
 
 };
-export { changePageEvent };
+export { changePageEvent, pageChangingParent };
