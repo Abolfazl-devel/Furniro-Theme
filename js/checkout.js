@@ -23,50 +23,50 @@ import { workingKey, closeSelections } from "./selection.js";
 
 //Getting data of local storage 
 if (localStorage.getItem('productsName') !== null && localStorage.getItem('productsName') !== '[]') {
-  var productName = JSON.parse(localStorage.getItem('productsName'));
-  var productPrice = JSON.parse(localStorage.getItem('productPrice'));
-  var productNumber = JSON.parse(localStorage.getItem('productNumber'));
+  const productName = JSON.parse(localStorage.getItem('productsName'));
+  const productPrice = JSON.parse(localStorage.getItem('productPrice'));
+  const productNumber = JSON.parse(localStorage.getItem('productNumber'));
 
-  var checkProductBeforeAdd = document.querySelectorAll('.total__price--product');
+  let checkProductBeforeAdd = document.querySelectorAll('.total__price--product');
   checkProductBeforeAdd.forEach(function (div) {
     div.remove();
   });
-  for (var i = 0; i < productName.length; i++) {
-    var totalCart = document.getElementById('total__price');
-    var productDetail = document.createElement('div');
+  for (let i = 0; i < productName.length; i++) {
+    const totalCart = document.getElementById('total__price');
+    const productDetail = document.createElement('div');
     totalCart.appendChild(productDetail);
     checkProductBeforeAdd = document.querySelectorAll('.total__price--product');
     if (checkProductBeforeAdd.length !== 0) {
       checkProductBeforeAdd[checkProductBeforeAdd.length - 1].parentNode.insertBefore(productDetail, checkProductBeforeAdd[checkProductBeforeAdd.length - 1].nextSibling);
     } else {
-      var subtotalParent = document.getElementById('total__price--subtotal');
+      const subtotalParent = document.getElementById('total__price--subtotal');
       subtotalParent.parentNode.insertBefore(productDetail, subtotalParent);
     };
     productDetail.classList.add('total__price--product');
 
-    var productNumberAndPriceParent = document.createElement('div');
+    const productNumberAndPriceParent = document.createElement('div');
     productDetail.appendChild(productNumberAndPriceParent);
 
-    var productNameElement = document.createElement('span');
+    const productNameElement = document.createElement('span');
     productNameElement.textContent = productName[i];
     productNumberAndPriceParent.appendChild(productNameElement);
 
-    var productNumberElement = document.createElement('span');
+    const productNumberElement = document.createElement('span');
     productNumberElement.innerHTML = `&nbsp; x${productNumber[i]}`;
     productNumberAndPriceParent.appendChild(productNumberElement);
 
-    var productPriceParent = document.createElement('div');
+    const productPriceParent = document.createElement('div');
     productDetail.appendChild(productPriceParent);
 
-    var newProductPriceElement = document.createElement('span');
+    const newProductPriceElement = document.createElement('span');
     subtotalCalculator(productNumber[i], productPrice[i])
     newProductPriceElement.textContent = `Rs.${calcutionSubtotal}.${calcutionSubtotalStep2}`;
     productPriceParent.appendChild(newProductPriceElement);
   };
-  var productPriceElement = document.querySelectorAll('.total__price--product>div:last-child span');
+  const productPriceElement = document.querySelectorAll('.total__price--product>div:last-child span');
   calculatortotal(productPriceElement);
-  var subtotal = document.getElementById('price--subtotal__txt');
-  var totalProduct = document.getElementById('total__price--total');
+  const subtotal = document.getElementById('price--subtotal__txt');
+  const totalProduct = document.getElementById('total__price--total');
   subtotal.textContent = `Rs.${totalPrice}.${totalPriceDecimal}`;
   totalProduct.textContent = `Rs.${totalPrice}.${totalPriceDecimal}`;
 } else if (localStorage.getItem('productsName') == '[]') {
@@ -75,12 +75,12 @@ if (localStorage.getItem('productsName') !== null && localStorage.getItem('produ
 
 // checking data
 
-var billingForm = document.getElementById('billing');
-var paymentStatus = document.getElementById('bill-parent');
+const billingForm = document.getElementById('billing');
+const paymentStatus = document.getElementById('bill-parent');
 async function submitForm(event) {
   const page = document.getElementsByTagName('html');
   page[0].style.overflow = 'hidden';
-  var billingLoading = document.getElementById('loading');
+  const billingLoading = document.getElementById('loading');
   billingLoading.style.display = 'flex';
   event.preventDefault();
   invaildError.forEach(function (inError) {
@@ -88,26 +88,26 @@ async function submitForm(event) {
   });
   checkName();
 
-  var lastName = document.getElementById('lastName');
-  var checkLastName = true;
+  const lastName = document.getElementById('lastName');
+  let checkLastName = true;
   if (!/^[A-Za-z]{3,}$/.test(lastName.value)) {
     invaildError[1].style.display = 'block';
     checkLastName = false;
   };
 
-  var streetAddress = document.getElementById('streetAddress');
-  var checkStreetAddress = true;
-  var accessToken = 'pk.1f5c1326519fc0f8051e5f272d925692';
-  var countriescode = {
+  const streetAddress = document.getElementById('streetAddress');
+  let checkStreetAddress = true;
+  const accessToken = 'pk.1f5c1326519fc0f8051e5f272d925692';
+  const countriescode = {
     'The United States': 'us',
     'The United kingdom': 'gb',
     'Canada': 'ca',
     'France': 'fr'
   };
-  var countryNameToCode = countriescode[selectedItem[0].textContent.toString().trim()];
+  const countryNameToCode = countriescode[selectedItem[0].textContent.toString().trim()];
   if (checkSelectCountry) {
-    var fetchStreetAddress = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(streetAddress.value)}&countrycodes=${countryNameToCode}&format=json`);
-    var gettingStreetAddress = await fetchStreetAddress.json();
+    const fetchStreetAddress = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(streetAddress.value)}&countrycodes=${countryNameToCode}&format=json`);
+    const gettingStreetAddress = await fetchStreetAddress.json();
     if (!gettingStreetAddress || gettingStreetAddress.length < 0) {
       invaildError[3].style.display = 'block';
       checkStreetAddress = false;
@@ -117,13 +117,13 @@ async function submitForm(event) {
     checkStreetAddress = false;
   };
 
+  let checkCity = false;
   if (checkSelectCountry) {
-    var checkCity = false;
-    var fetchCity = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(cityName.value)}&countrycodes=${countryNameToCode}&format=json`);
-    var getCity = await fetchCity.json();
+    const fetchCity = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(cityName.value)}&countrycodes=${countryNameToCode}&format=json`);
+    const getCity = await fetchCity.json();
     if (getCity && getCity.length > 0) {
-      var getDisplay_name = getCity[0].display_name.split(',');
-      var whichPlace = getDisplay_name[0].trim();
+      const getDisplay_name = getCity[0].display_name.split(',');
+      const whichPlace = getDisplay_name[0].trim();
       if (whichPlace?.toLowerCase() == cityName.value.trim().toLowerCase()) {
         checkCity = true;
       } else {
@@ -140,15 +140,15 @@ async function submitForm(event) {
     return new Promise(resolve => setTimeout(resolve, 2000));
   };
   await delay();
+  let checkZipCode = true;
   if (checkStreetAddress) {
-    var zipCode = document.getElementById('ZIP');
-    var checkZipCode = true;
-    var fullAddress = `${streetAddress.value}, ${zipCode.value}, ${selectedItem[0]}`
-    var fetchZipCode = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(fullAddress)}&format=json`);
-    var gettingZipCodeJson = await fetchZipCode.json();
+    const zipCode = document.getElementById('ZIP');
+    const fullAddress = `${streetAddress.value}, ${zipCode.value}, ${selectedItem[0]}`
+    const fetchZipCode = await fetch(`https://us1.locationiq.com/v1/search.php?key=${accessToken}&q=${encodeURIComponent(fullAddress)}&format=json`);
+    const gettingZipCodeJson = await fetchZipCode.json();
     if (gettingZipCodeJson.length > 0) {
-      var getDisplay_name = gettingZipCodeJson[0].display_name.split(',');
-      var getZipCode = getDisplay_name[7].trim();
+      const getDisplay_name = gettingZipCodeJson[0].display_name.split(',');
+      const getZipCode = getDisplay_name[7].trim();
       if (getZipCode !== zipCode.value.trim()) {
         checkZipCode = false;
         invaildError[6].style.display = 'block';
@@ -162,8 +162,8 @@ async function submitForm(event) {
     checkZipCode = false;
   };
 
-  var phoneNumber = document.getElementById('phoneNumber');
-  var checkPhoneNumber = true;
+  const phoneNumber = document.getElementById('phoneNumber');
+  let checkPhoneNumber = true;
   if (!/^\+?[\d\s\-()]{7,20}$/.test(phoneNumber.value)) {
     invaildError[7].style.display = 'block';
     checkPhoneNumber = false;
@@ -178,25 +178,25 @@ async function submitForm(event) {
   };
 
   if (checkFirstName && checkLastName && checkStreetAddress && checkCity && checkZipCode && checkPhoneNumber && checkEmail && checkSelectCountry && checkSelectProvince) {
-    var allProductsPrice = document.getElementById('bill__product-price');
-    var allProductsPriceOnPage = document.getElementById('total__price--total');
+    const allProductsPrice = document.getElementById('bill__product-price');
+    const allProductsPriceOnPage = document.getElementById('total__price--total');
     allProductsPrice.textContent = allProductsPriceOnPage.textContent;
-    var billingLoadingImg = document.querySelector('#loading > img');
+    const billingLoadingImg = document.querySelector('#loading > img');
     billingLoadingImg.src = 'img/check.gif';
     setTimeout(() => {
       billingLoading.style.display = 'none';
       paymentStatus.style.display = 'flex';
     }, 3300);
-    var billDate = document.getElementById('bill__info--date');
+    const billDate = document.getElementById('bill__info--date');
     const allDate = new Date();
     const date = [allDate.getDay(), allDate.getMonth(), allDate.getFullYear()].join('-');
     const time = [allDate.getHours(), allDate.getMinutes(), allDate.getSeconds()].join(':');
     billDate.textContent = date + ',' + time;
 
-    var paymentMethodName = document.getElementById('bill__info--payment-methode');
+    const paymentMethodName = document.getElementById('bill__info--payment-methode');
     paymentMethodName.textContent = selectedMethodes.textContent;
 
-    var total = document.getElementById('bill__total--total');
+    const total = document.getElementById('bill__total--total');
     total.textContent = allProductsPriceOnPage.textContent;
 
   } else {
@@ -206,8 +206,8 @@ async function submitForm(event) {
 };
 billingForm.addEventListener('submit', submitForm);
 
-var selectInput = document.querySelectorAll('.selectInput');
-var selectBox = document.querySelectorAll('.selectBox');
+const selectInput = document.querySelectorAll('.selectInput');
+const selectBox = document.querySelectorAll('.selectBox');
 function selectionEvent(event, index) {
   if (selectBox[index].style.display == 'none') {
     event.stopPropagation();
@@ -215,7 +215,7 @@ function selectionEvent(event, index) {
     selectBox[index].style.display = 'block';
   };
 };
-var saveFunctions = [];
+let saveFunctions = [];
 
 function addSelectEvent(index) {
   return function (event) {
@@ -225,7 +225,7 @@ function addSelectEvent(index) {
 
 function addingSelectionEvent() {
   selectInput.forEach(function (selection, index) {
-    var e = addSelectEvent(index);
+    const e = addSelectEvent(index);
     saveFunctions[index] = e;
     selection.addEventListener('click', e);
   });
@@ -236,10 +236,10 @@ window.addEventListener('click', function () {
   closeSelections('.billing > div > div div div', selectBox);
 });
 
-var selectedItem = document.querySelectorAll('.selectedItem');
+const selectedItem = document.querySelectorAll('.selectedItem');
 
-var provinceItem = document.querySelectorAll('.provinceItem');
-var checkSelectProvince = false;
+let provinceItem = document.querySelectorAll('.provinceItem');
+let checkSelectProvince = false;
 function clickEventForProvinceItem() {
   provinceItem.forEach(function (item) {
     item.onclick = function () {
@@ -250,8 +250,8 @@ function clickEventForProvinceItem() {
 };
 clickEventForProvinceItem();
 
-var countriesItem = document.querySelectorAll('.countryItem');
-var checkSelectCountry = false;
+const countriesItem = document.querySelectorAll('.countryItem');
+let checkSelectCountry = false;
 countriesItem.forEach(function (item) {
   item.onclick = function () {
     selectedItem[0].textContent = item.textContent;
@@ -261,7 +261,7 @@ countriesItem.forEach(function (item) {
 });
 
 document.addEventListener('keydown', function (press) {
-  var key = press.key.toLowerCase();
+  const key = press.key.toLowerCase();
   selectBox.forEach(function (box, index) {
     if (box.style.display == 'block') {
       if (index == 0) {
@@ -273,10 +273,10 @@ document.addEventListener('keydown', function (press) {
   });
 });
 
-var cityName = document.getElementById('city-town');
+const cityName = document.getElementById('city-town');
 
 function requestTimeouting() {
-  var saveTimeout;
+  let saveTimeout;
   return function (...args) {
     clearTimeout(saveTimeout);
     saveTimeout = setTimeout(() => {
@@ -287,20 +287,20 @@ function requestTimeouting() {
 
 function getProvince() {
   invaildError[4].style.display = 'none';
-  var correction = cityName.value.trim().toLowerCase().split(' ');
-  for (var t = 0; t < correction.length; t++) {
+  let correction = cityName.value.trim().toLowerCase().split(' ');
+  for (let t = 0; t < correction.length; t++) {
     correction[t] = correction[t].charAt(0).toUpperCase() + correction[t].substring(1);
   };
   correction = correction.join(' ');
   correction = correction.toString();
 
-  var overpassQuery = `
+  const overpassQuery = `
 [out:json][timeout:25];
 area["name"="${correction}"]["admin_level"="4"]->.searchArea;
 relation["admin_level"="6"](area.searchArea);
 out body;
 `;
-  var provinceLoading = document.getElementById('provinceLoading');
+  const provinceLoading = document.getElementById('provinceLoading');
   selectBox[1].style.display = 'none';
   provinceLoading.src = 'img/loading.gif';
   provinceLoading.style.width = '30px';
@@ -314,15 +314,15 @@ out body;
     .then(res => res.json())
     .then(data => {
       if (data && data.elements.length > 0) {
-        var places = data.elements
+        const places = data.elements
           .filter(el => el.tags && el.tags.name)
           .map(el => el.tags.name);
         selectBox[1].innerHTML = '';
-        for (var i = 0; i < places.length - 1; i++) {
-          var optionParent = document.createElement('div');
+        for (let i = 0; i < places.length - 1; i++) {
+          const optionParent = document.createElement('div');
           optionParent.classList.add('provinceItem');
           selectBox[1].appendChild(optionParent);
-          var option = document.createElement('p');
+          const option = document.createElement('p');
           option.textContent = places[i];
           optionParent.appendChild(option);
         };
@@ -330,9 +330,9 @@ out body;
         clickEventForProvinceItem();
       } else if (data.elements.length <= 0) {
         selectBox[1].innerHTML = '';
-        var optionParent = document.createElement('div');
+        const optionParent = document.createElement('div');
         selectBox[1].appendChild(optionParent);
-        var option = document.createElement('p');
+        const option = document.createElement('p');
         option.textContent = 'Select a city or town first';
         optionParent.appendChild(option);
       } else {
@@ -348,7 +348,7 @@ out body;
 
 };
 
-var fetchCityOrTownName = requestTimeouting();
+const fetchCityOrTownName = requestTimeouting();
 cityName.addEventListener('input', fetchCityOrTownName);
 
 window.addEventListener('load', function () {
@@ -359,13 +359,13 @@ window.addEventListener('load', function () {
 // checking data
 
 //Changing payment method
-var paymentMethods = document.querySelectorAll('.total__payment--n-active button');
-var selectedMethodes = document.getElementById('payment--active');
+const paymentMethods = document.querySelectorAll('.total__payment--n-active button');
+const selectedMethodes = document.getElementById('payment--active');
 paymentMethods.forEach(function (but, index) {
   but.onclick = function () {
-    var buttonsTxt = document.querySelectorAll('.total__payment--n-active button>span:last-child');
+    const buttonsTxt = document.querySelectorAll('.total__payment--n-active button>span:last-child');
     selectedMethodes.textContent = buttonsTxt[index].textContent;
-    var methodDescription = document.getElementById('payment--active__description');
+    const methodDescription = document.getElementById('payment--active__description');
     if (index == 0) {
       methodDescription.textContent = 'Make your payment directly into our bank account. Please use your Order ID as the payment reference. Your order will not be shipped the funds have cleared in our account.'
     } else {
@@ -376,7 +376,7 @@ paymentMethods.forEach(function (but, index) {
 
 
 //Closing bill
-const closeBill = document.getElementById('bill__close');
+const closeBill = document.getElementById('bill__close'); 
 closeBill.onclick = function () {
   billingForm.reset();
   document.body.scrollTop = 0;
