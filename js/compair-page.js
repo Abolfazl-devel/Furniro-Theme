@@ -9,17 +9,17 @@ import { workingKey, closeSelections } from "./selection.js";
 
 // Delete product
 function removeProduct(deleteButton, secoundPartClass) {
-  var deleteProduct = document.querySelectorAll(deleteButton);
+  let deleteProduct = document.querySelectorAll(deleteButton);
   deleteProduct.forEach(function (del, index) {
     del.onclick = function () {
-      var comparisonBox = document.querySelectorAll('.products-description > div');
+      let comparisonBox = document.querySelectorAll('.products-description > div');
       comparisonBox[index + 1].remove();
-      var mobileComparisonBox = document.querySelectorAll(`.products-description__description div:nth-child(${index + 1})`);
+      let mobileComparisonBox = document.querySelectorAll(`.products-description__description div:nth-child(${index + 1})`);
 
       mobileComparisonBox.forEach(function (box) {
         box.remove();
       });
-      var product = document.querySelectorAll(secoundPartClass);
+      const product = document.querySelectorAll(secoundPartClass);
       product[index].parentElement.remove();
       del.parentElement.remove();
       deleteProduct = document.querySelectorAll('.compair-products__product--close');
@@ -33,8 +33,8 @@ removeProduct('.compair-products-mobile .compair-products__product--close', '.co
 // Delete product
 
 // Choose product
-var chooseProductBut = document.querySelectorAll('.chooseProductBut');
-var chooseProductSelection = document.querySelectorAll('.compair-products__add-product--menu');
+const chooseProductBut = document.querySelectorAll('.chooseProductBut');
+const chooseProductSelection = document.querySelectorAll('.compair-products__add-product--menu');
 
 chooseProductBut.forEach(function (but) {
   but.onclick = function (event) {
@@ -57,9 +57,9 @@ window.addEventListener('click', function () {
   });
 });
 
-var chooseProductSelectionOption = document.querySelectorAll('.compair-products__add-product--menu p');
+const chooseProductSelectionOption = document.querySelectorAll('.compair-products__add-product--menu p');
 
-var deviceSize;
+let deviceSize;
 function getDeviceSize() {
   deviceSize = window.innerWidth;
 };
@@ -95,19 +95,19 @@ function manageSelection() {
 chooseProductSelectionOption.forEach(function (option) {
   option.onclick = function () {
     function addProduct(html, productClass) {
-      var product = document.querySelectorAll(productClass);
+      const product = document.querySelectorAll(productClass);
       product[product.length - 1].insertAdjacentHTML("afterend", html);
 
     };
     function addProductsDetails(descriptionHtml, detail0, detail1, detail2, detail3, detail4, detail5, detail6, detail7, detail8, detail9, detail10, detail11, detail12, detail13, detail14, detail15, detail16, detail17, detail18, detail19, detail20, detail21) {
-      var allDetails = [detail0, detail1, detail2, detail3, detail4, detail5, detail6, detail7, detail8, detail9, detail10, detail11, detail12, detail13, detail14, detail15, detail16, detail17, detail18, detail19, detail20, detail21];
-      var comparisonBox = document.querySelectorAll('.products-description > div');
+      const allDetails = [detail0, detail1, detail2, detail3, detail4, detail5, detail6, detail7, detail8, detail9, detail10, detail11, detail12, detail13, detail14, detail15, detail16, detail17, detail18, detail19, detail20, detail21];
+      const comparisonBox = document.querySelectorAll('.products-description > div');
       comparisonBox[comparisonBox.length - 1].insertAdjacentHTML("afterend", descriptionHtml);
-      var descriptionBox = document.querySelectorAll('.products-description__description');
-      for (var i = 0; i < descriptionBox.length; i++) {
-        var productDetailParent = document.createElement('div');
+      const descriptionBox = document.querySelectorAll('.products-description__description');
+      for (let i = 0; i < descriptionBox.length; i++) {
+        const productDetailParent = document.createElement('div');
         descriptionBox[i].appendChild(productDetailParent);
-        var productDetail = document.createElement('p');
+        const productDetail = document.createElement('p');
         productDetail.textContent = allDetails[i];
         productDetailParent.appendChild(productDetail);
       };
@@ -380,12 +380,12 @@ addingProductOnPage('.compair-products__product--img img', '.compair-products__p
 
 // Select Search and arrow keys
 document.addEventListener('keydown', function (press) {
-  var key = press.key.toLowerCase();
+  const key = press.key.toLowerCase();
   Array.from(chooseProductSelection).some(function (box) {
     if (box.style.display == 'block') {
-      var selectedItem = document.querySelectorAll('.chooseProductBut > span');
-      var desktopOrMobileChooseProductSelectionOption = document.querySelectorAll('.compair-products .compair-products__add-product--menu p');
-      var selectBox = document.querySelectorAll('.compair-products .compair-products__add-product--menu');
+      const selectedItem = document.querySelectorAll('.chooseProductBut > span');
+      let desktopOrMobileChooseProductSelectionOption = document.querySelectorAll('.compair-products .compair-products__add-product--menu p');
+      let selectBox = document.querySelectorAll('.compair-products .compair-products__add-product--menu');
       workingKey(desktopOrMobileChooseProductSelectionOption, 0, press.key, key, press, '2px solid rgb(255, 255, 255)', selectedItem, '.compair-products .compair-products__add-product--menu p', selectBox);
       desktopOrMobileChooseProductSelectionOption = document.querySelectorAll('.compair-products-mobile .compair-products__add-product--menu p');
       selectBox = document.querySelectorAll('.compair-products-mobile .compair-products__add-product--menu');
